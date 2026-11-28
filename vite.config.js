@@ -28,6 +28,12 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    // Error reports name the release (the commit) and where it runs, so a new error can be traced to
+    // the deploy that introduced it. Vercel provides both at build time.
+    define: {
+      'import.meta.env.VITE_RELEASE': JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA ?? 'local'),
+      'import.meta.env.VITE_DEPLOY_ENV': JSON.stringify(process.env.VERCEL_ENV ?? 'local'),
+    },
     server: {
       // Development only: `/api` requests go to the API server (`npm run dev` in server/), so the
       // storefront and API share one origin, as they do in production. Only used when

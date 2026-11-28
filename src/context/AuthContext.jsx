@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { authService } from '../services/authService';
 import { SESSION_EXPIRED_EVENT } from '../services/api';
+import { setSentryUser } from '../services/sentry';
 import { useToast } from './ToastContext';
 
 const AuthContext = createContext(null);
@@ -32,6 +33,9 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => readSession()?.user ?? null);
   // Where protected pages should send someone who just signed out on purpose (instead of the sign-in page).
   const [exitTo, setExitTo] = useState(null);
+
+  // Error reports carry the signed-in user's id (never their email), so a bug's reach is visible.
+  useEffect(() => setSentryUser(user?.id ?? null), [user?.id]);
   const { toast } = useToast();
   const userRef = useRef(user);
   userRef.current = user;

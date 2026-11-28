@@ -51,6 +51,7 @@ Settings come from environment variables in `.env`. Vite only exposes variables 
 | `VITE_USE_MOCK_DATA` | `true` | Set it to `false` to send every request to the real API instead of using sample data. |
 | `VITE_API_URL` | `/api` | The backend's base URL, for example `http://localhost:4000/api`. |
 | `VITE_SITE_DOMAIN` | `example.com` | The domain the shop's email addresses use (`support@…`, `privacy@…`, `legal@…`, `careers@…`). `example.com` is a placeholder that reaches no one. Required for a production launch. |
+| `VITE_SENTRY_DSN` | unset | Sends storefront errors to Sentry (see ARCHITECTURE, "Crashes and error reporting"). Set it in Vercel; it's public by design. In Sentry's project settings, also turn on "Prevent storing of IP addresses". |
 | `VITE_DEMO_SITE` | unset (`true` in [.env.production](.env.production)) | Shows a "Demo store" banner on every page. On while the live site runs on sample data. |
 
 ## Trying it out in sample-data mode
