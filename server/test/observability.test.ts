@@ -249,3 +249,27 @@ describe('shutting down', () => {
     assert.equal((await app.request('/api/categories')).status, 200, 'requests already routed here still work');
   });
 });
+
+describe('email provider in readiness', () => {
+  const ready = async (check: () => Promise<void>) => {
+    const mailer = { name: 'test-provider', send: async () => {}, check };
+    const app = createApp({ db: api.db, mailer, logger: captured });
+    const res = await app.request('/api/health/ready');
+    return { status: res.status, body: await res.json() };
+  };
+
+  it('confirms a provider that can be checked is reachable', async () => {
+    const { status, body } = await ready(async () => {});
+    assert.equal(status, 200);
+    assert.equal(body.checks.email.ok, true);
+    assert.equal(typeof body.checks.email.ms, 'number');
+  });
+
+  it('reports and logs an unreachable provider without taking the copy out of rotation', async () => {
+    lines.length = 0;
+    const { status, body } = await ready(() => Promise.reject(new Error('401 invalid API key')));
+    assert.equal(status, 200, 'email being down must not take the whole API offline');
+    assert.deepEqual([body.status, body.checks.email.ok, body.checks.email.detail], ['ok', false, 'test-provider not reachable']);
+    assert.match(logged('Health check: email provider not reachable')[0]!.error.message, /invalid API key/);
+  });
+});

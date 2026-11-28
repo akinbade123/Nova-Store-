@@ -55,9 +55,27 @@ Then it prints **PASS** or **FAIL** and deletes the container. It reports FAIL f
 | When | What |
 |---|---|
 | Continuously | The host's automatic backups and PITR (layer 1) |
-| Weekly, and before every migration | `npm run db:backup`, then upload the two files to encrypted off-site storage |
-| Monthly | `npm run db:restore-test` on the latest off-site backup. Record the result below. |
+| Nightly, automatically | [.github/workflows/backup.yml](../.github/workflows/backup.yml): backup, restore test, encrypt, copy off-site (below) |
+| Before every migration | `npm run db:backup` by hand, kept until the migration has been live for a week |
+| Monthly | Download the latest off-site copy, decrypt it, and run `npm run db:restore-test` on it: this also proves the key and the storage still work. Record the result below. |
 | Quarterly | Restore drill on the host: restore to a point in time as a **new** database, point a staging copy of the API at it, and check orders and accounts look right. |
+
+### The nightly job
+
+[.github/workflows/backup.yml](../.github/workflows/backup.yml) runs at 02:30 UTC. It backs up the database as its owner (the API's own login is limited by row-level security and would back up no addresses or orders), restores that dump into a throwaway PostgreSQL and checks every table's row count, then encrypts the dump and its row counts with [age](https://age-encryption.org) and copies them to S3-compatible storage at **another provider** (Cloudflare R2, Backblaze B2, AWS S3). A failure at any step fails the run, and GitHub emails you. Nothing is kept as a GitHub artifact: the repository is public.
+
+To turn it on, once the production database exists:
+
+1. **Make the encryption key, once, on your own computer:** `age-keygen -o nova-backup-key.txt`. It prints the public key (`age1…`). Keep the file **offline, in two places** (a password manager and a printed copy, say). Without it, the backups can't be read: not by an attacker, and not by you.
+2. **Make a storage bucket** at a provider other than the database host, with a lifecycle rule that deletes copies after 30 days, and a key that can only write to that bucket.
+3. **In GitHub** → Settings → Secrets and variables → Actions:
+   - Secrets: `BACKUP_DATABASE_URL` (the owner, with `?sslmode=verify-full`), `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY`.
+   - Variables: `BACKUP_AGE_RECIPIENT` (the public key), `BACKUP_S3_URI` (`s3://bucket/production/`), `BACKUP_S3_ENDPOINT` (for R2 or B2), `BACKUP_S3_REGION` (if not `auto`), and finally `BACKUPS_ENABLED` = `true`.
+4. **Run it once by hand** (Actions → Backup → Run workflow) and check the files arrive.
+
+**Restoring from an off-site copy:** download `nova-<time>.dump.age` and `nova-<time>.census.json.age`, decrypt each with `age --decrypt -i nova-backup-key.txt -o <file> <file>.age`, check the dump against its `.sha256`, then restore it as in "Recovering data" below.
+
+Rehearsed end to end on 2026-11-28 with Docker stand-ins: a PostgreSQL 17 database with an address only the owner can see; a backup through the PostgreSQL 17 image (`PG_TOOLS=docker`, as the job runs it) that included the address; the restore test (PASS); the job's own encrypt-and-upload script against an S3-compatible store; and a download and decryption whose checksum matched the original.
 
 ## Recovering data
 

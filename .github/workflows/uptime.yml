@@ -1,0 +1,43 @@
+# Checks the live shop every 15 minutes, in a real browser (.github/scripts/uptime-check.mjs).
+# A failed run emails the person who last edited this schedule, through GitHub's notifications.
+#
+# This backs up a proper uptime monitor; it doesn't replace one. GitHub may start scheduled runs several
+# minutes late, and stops scheduling them in a public repository after 60 days without commits.
+# docs/RUNBOOK.md, "Monitoring", has the external monitor to set up.
+#
+# Settings (repository → Settings → Secrets and variables → Actions → Variables):
+#   SITE_URL         the shop's address (defaults to the current Vercel address)
+#   API_HEALTH_URL   once the API is hosted: https://<shop domain>/api/health/ready
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Shop is up and working
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the browser driver (Chrome itself comes with the runner)
+        run: npm install --no-save --no-package-lock puppeteer-core@24
+      - name: Check the shop
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://nova-store-eta-ruby.vercel.app' }}
+          API_HEALTH_URL: ${{ vars.API_HEALTH_URL }}
+        run: node .github/scripts/uptime-check.mjs

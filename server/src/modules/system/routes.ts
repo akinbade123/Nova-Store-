@@ -84,8 +84,21 @@ export function systemRoutes(deps: Deps) {
         c.get('log').error('Health check: read database not reachable', { error });
       }
     }
-    // Not critical for browsing, so it doesn't fail the check; reported so it's noticed.
-    checks.email = { ok: process.env.NODE_ENV !== 'production' || mailer.name !== 'console', detail: mailer.name };
+    // Email: a real provider in production, and reachable if it can be checked. Never fails readiness:
+    // if the provider is down, failing every copy's check would take the whole API offline over a
+    // problem that only affects email. It's reported and logged instead, so it's noticed.
+    const configured = process.env.NODE_ENV !== 'production' || mailer.name !== 'console';
+    checks.email = { ok: configured, detail: mailer.name };
+    if (configured && mailer.check) {
+      const emailStarted = performance.now();
+      try {
+        await withTimeout(mailer.check(), DB_TIMEOUT_MS);
+        checks.email = { ok: true, ms: Math.round(performance.now() - emailStarted), detail: mailer.name };
+      } catch (error) {
+        checks.email = { ok: false, ms: Math.round(performance.now() - emailStarted), detail: `${mailer.name} not reachable` };
+        c.get('log').error('Health check: email provider not reachable', { error });
+      }
+    }
     const memoryMb = Math.round(process.memoryUsage().rss / 1048576);
     const healthy = checks.database.ok && checks.migrations?.ok !== false && checks.readDatabase?.ok !== false;
     if (!healthy) c.get('log').warn('Health check failed', { checks });

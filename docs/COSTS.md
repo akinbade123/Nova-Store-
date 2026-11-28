@@ -64,6 +64,8 @@ What each feature uses, from the code. Fill in the unit prices once the provider
 
 ## Usage dashboard and alerts
 
+(For error and uptime alerts, see [ALERTS.md](ALERTS.md).)
+
 Each API instance logs one **`Usage summary`** line an hour (and one at shutdown), with:
 - `requests.total`, `.errors` (5xx), `.limited` (429) and `.slow` (1 second or more);
 - `requests.routes`: the 25 busiest routes by pattern (`/api/products/:slug`), each with count, errors, limited, slow and average time;

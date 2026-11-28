@@ -51,6 +51,7 @@ Settings come from environment variables in `.env`. Vite only exposes variables 
 | `VITE_USE_MOCK_DATA` | `true` | Set it to `false` to send every request to the real API instead of using sample data. |
 | `VITE_API_URL` | `/api` | The backend's base URL, for example `http://localhost:4000/api`. |
 | `VITE_SITE_DOMAIN` | `example.com` | The domain the shop's email addresses use (`support@…`, `privacy@…`, `legal@…`, `careers@…`). `example.com` is a placeholder that reaches no one. Required for a production launch. |
+| `VITE_SENTRY_DSN` | unset | Sends storefront errors to Sentry (see ARCHITECTURE, "Crashes and error reporting"). Set it in Vercel; it's public by design. In Sentry's project settings, also turn on "Prevent storing of IP addresses". |
 | `VITE_DEMO_SITE` | unset (`true` in [.env.production](.env.production)) | Shows a "Demo store" banner on every page. On while the live site runs on sample data. |
 
 ## Trying it out in sample-data mode
@@ -91,13 +92,21 @@ The site is deployed on Vercel. Every push to `main` goes live, and each pull re
 
 **Something broke after a deploy?** Roll back first, investigate second: [docs/ROLLBACK.md](docs/ROLLBACK.md) has the one-click and one-command steps.
 
+**Error tracking (Sentry).** In Vercel → Settings → Environment Variables:
+- `VITE_SENTRY_DSN`: the project's DSN (public). Turns error reporting on.
+- `SENTRY_AUTH_TOKEN` (secret), `SENTRY_ORG` and `SENTRY_PROJECT`: let each build upload its source maps to Sentry, so error reports show real files and lines. The maps are made without a reference in the bundle and deleted after upload, so they're never deployed. Without the token, builds make no maps. The upload adds about 10 seconds to a build.
+
+**Monitoring and recovery.** [docs/RUNBOOK.md](docs/RUNBOOK.md): the uptime monitor to set up, the 15-minute shop check that runs in GitHub Actions, and what to do when something breaks.
+
+**Alerts.** [docs/ALERTS.md](docs/ALERTS.md) lists the Sentry, uptime and log alerts to set up, and what to do when one fires.
+
 **The API** isn't hosted yet. [server/README.md](server/README.md), "Deploying", has the container, the Render blueprint ([render.yaml](render.yaml)) and the settings for any other host.
 
 **Costs.** Before taking real orders, move Vercel to a plan that allows commercial use and turn on its spending alerts. Set a budget on every service as you sign up for it: [docs/COSTS.md](docs/COSTS.md) has the steps and a monthly check.
 
 `npm run build` produces a static site in `dist/` that any static host can serve. Routing happens in the browser, so the host must answer every path that isn't a real file with `index.html`. Otherwise, refreshing a page like `/shop` gives a 404.
 
-- **Vercel:** [vercel.json](vercel.json) already does this with a rewrite.
+- **Vercel:** [vercel.json](vercel.json) already does this with a rewrite. It leaves out `/api/…`, which answers `404` until the API is hosted, rather than the storefront's HTML with a `200`, which would make a health monitor report a missing API as up.
 - **Other hosts:** add the equivalent "SPA fallback" rule. On Netlify, for example, that's a `_redirects` file containing `/* /index.html 200`.
 
 **Production is a labelled demo until the API is hosted.** [.env.production](.env.production) sets `VITE_DEMO_SITE=true`, so every build shows a "Demo store: orders, payments and accounts aren't real" banner, and the site runs on sample data. A production build on sample data *without* that banner is refused on purpose: accounts and orders would live only in each shopper's browser, with nothing telling them.

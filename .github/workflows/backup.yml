@@ -1,0 +1,66 @@
+# Nightly off-site backup of the production database (docs/BACKUPS.md):
+#   1. a consistent dump with its row counts (npm run db:backup),
+#   2. restored into a throwaway PostgreSQL and checked table by table (npm run db:restore-test),
+#      so a backup that can't be restored fails tonight, not during an emergency,
+#   3. encrypted with age and copied to storage at another provider.
+# Nothing is kept as a GitHub artifact: this repository is public.
+# A failed run emails the person who last edited this schedule.
+#
+# Off until the variable BACKUPS_ENABLED is "true". Settings → Secrets and variables → Actions:
+#   Secrets:    BACKUP_DATABASE_URL    the tables' OWNER, with ?sslmode=verify-full (the API's own
+#                                      login is limited by row-level security and would back up no
+#                                      addresses or orders)
+#               BACKUP_S3_ACCESS_KEY_ID, BACKUP_S3_SECRET_ACCESS_KEY
+#   Variables:  BACKUPS_ENABLED=true, BACKUP_AGE_RECIPIENT (age1…), BACKUP_S3_URI (s3://bucket/path/),
+#               BACKUP_S3_ENDPOINT (for R2, B2…), BACKUP_S3_REGION (default "auto")
+name: Backup
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up, test the restore, store off-site
+    if: vars.BACKUPS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: server
+    env:
+      DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      # The runner's own pg_dump is older than PostgreSQL 17; use the official image's.
+      PG_TOOLS: docker
+      PG_TOOLS_IMAGE: postgres:17-alpine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - name: Back up (one consistent snapshot, with row counts)
+        run: npm run db:backup -- --out "$RUNNER_TEMP/backup"
+      - name: Prove it restores
+        run: npm run db:restore-test -- "$(ls "$RUNNER_TEMP"/backup/nova-*.dump)"
+      - name: Install age
+        run: sudo apt-get install -y age
+      - name: Encrypt and copy off-site
+        env:
+          BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+          BACKUP_S3_URI: ${{ vars.BACKUP_S3_URI }}
+          BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_S3_REGION || 'auto' }}
+        run: bash ../.github/scripts/backup-offsite.sh "$RUNNER_TEMP/backup"
