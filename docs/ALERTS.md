@@ -17,6 +17,10 @@ Needs `VITE_SENTRY_DSN` (README, "Deployment"). In Sentry → Alerts → Create 
 
 Every event carries the tags `kind` (`render`, `error`, `unhandledrejection`, `request`), `reference` (what the shopper was shown, `ui_…`) and `requestId` (the failed API call, `req_…`), plus the release (commit). In the project's settings, turn on "Prevent storing of IP addresses".
 
+## The storefront itself
+
+Uptime: see [RUNBOOK.md](RUNBOOK.md), "Monitoring". The scheduled browser check in GitHub Actions emails on failure.
+
 ## The API (once it's hosted)
 
 **Uptime.** An uptime monitor (Sentry Uptime, Better Stack or UptimeRobot) on `https://<shop domain>/api/health/ready`, every minute, alerting after 2 failures in a row. **Urgent**: it answers 503 when the database is unreachable or migrations are missing.
