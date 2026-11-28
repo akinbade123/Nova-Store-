@@ -162,6 +162,8 @@ Tested on PostgreSQL 17: with `DATABASE_READ_URL` set, catalogue requests used t
 
 ## Logs, errors and health
 
+The alerts to build on these logs are in [docs/ALERTS.md](../docs/ALERTS.md).
+
 - **Logs** go through `src/lib/logger.ts`: one JSON line per event in production (for your log service), readable lines in development. `LOG_LEVEL` sets the minimum: `debug`, `info` (production default), `warn`, `error` or `silent`. Fields named like passwords, tokens or authorization headers are written as `[redacted]`, and query strings are never logged.
 - **Every request** gets an id (`X-Request-Id` header; a valid id from a proxy is kept) and one summary line: method, path, status, duration, user and error code. Requests over 1 second are logged as warnings.
 - **Unexpected errors** are logged with the request id, route, user, the database rule that failed (PostgreSQL `code`, `constraint`, `detail`), the stack and its causes. The shopper sees a plain message quoting the request id as a reference. To trace a report, search the logs for that id.

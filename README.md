@@ -96,6 +96,8 @@ The site is deployed on Vercel. Every push to `main` goes live, and each pull re
 - `VITE_SENTRY_DSN`: the project's DSN (public). Turns error reporting on.
 - `SENTRY_AUTH_TOKEN` (secret), `SENTRY_ORG` and `SENTRY_PROJECT`: let each build upload its source maps to Sentry, so error reports show real files and lines. The maps are made without a reference in the bundle and deleted after upload, so they're never deployed. Without the token, builds make no maps. The upload adds about 10 seconds to a build.
 
+**Alerts.** [docs/ALERTS.md](docs/ALERTS.md) lists the Sentry, uptime and log alerts to set up, and what to do when one fires.
+
 **The API** isn't hosted yet. [server/README.md](server/README.md), "Deploying", has the container, the Render blueprint ([render.yaml](render.yaml)) and the settings for any other host.
 
 **Costs.** Before taking real orders, move Vercel to a plan that allows commercial use and turn on its spending alerts. Set a budget on every service as you sign up for it: [docs/COSTS.md](docs/COSTS.md) has the steps and a monthly check.
