@@ -128,7 +128,7 @@ It runs on any container host. [render.yaml](../render.yaml) sets it up on Rende
 
 **Several copies are safe.** Sessions, rate limits and email counters live in PostgreSQL, so any copy can serve any request: no sticky sessions or Redis. Each copy migrates as it starts, under a PostgreSQL advisory lock, so copies starting together don't collide (tested: three copies migrating a fresh database at once all start).
 
-**Serve it at `/api` on the shop's domain.** Add a rewrite to [vercel.json](../vercel.json), *before* the catch-all one, with your API's address:
+**Serve it at `/api` on the shop's domain.** Add a rewrite to [vercel.json](../vercel.json) with your API's address. (The storefront's catch-all rewrite already leaves `/api/` alone, which is why `/api/…` answers 404 until this is added.)
 
 ```json
 { "source": "/api/:path*", "destination": "https://<your-api-host>/api/:path*" }

@@ -106,7 +106,7 @@ The site is deployed on Vercel. Every push to `main` goes live, and each pull re
 
 `npm run build` produces a static site in `dist/` that any static host can serve. Routing happens in the browser, so the host must answer every path that isn't a real file with `index.html`. Otherwise, refreshing a page like `/shop` gives a 404.
 
-- **Vercel:** [vercel.json](vercel.json) already does this with a rewrite.
+- **Vercel:** [vercel.json](vercel.json) already does this with a rewrite. It leaves out `/api/…`, which answers `404` until the API is hosted, rather than the storefront's HTML with a `200`, which would make a health monitor report a missing API as up.
 - **Other hosts:** add the equivalent "SPA fallback" rule. On Netlify, for example, that's a `_redirects` file containing `/* /index.html 200`.
 
 **Production is a labelled demo until the API is hosted.** [.env.production](.env.production) sets `VITE_DEMO_SITE=true`, so every build shows a "Demo store: orders, payments and accounts aren't real" banner, and the site runs on sample data. A production build on sample data *without* that banner is refused on purpose: accounts and orders would live only in each shopper's browser, with nothing telling them.
