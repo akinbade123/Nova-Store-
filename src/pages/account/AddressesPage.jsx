@@ -145,7 +145,7 @@ export default function AddressesPage() {
 
   const makeDefault = async (address) => {
     setList(await addressService.setDefault(user.id, address.id));
-    toast({ title: 'Default address updated', description: `${address.label} — ${address.address1}` });
+    toast({ title: 'Default address updated', description: `${address.label}, ${address.address1}` });
   };
 
   return (
@@ -262,7 +262,7 @@ export default function AddressesPage() {
       >
         {deleting && (
           <>
-            <span className="font-semibold text-ink">{deleting.label}</span> — {deleting.address1}, {deleting.city} will be removed from
+            <span className="font-semibold text-ink">{deleting.label}</span>, {deleting.address1}, {deleting.city} will be removed from
             your account.{deleting.isDefault && ' Another saved address will become your default.'}
           </>
         )}

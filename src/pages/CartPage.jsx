@@ -22,7 +22,7 @@ function FreeShippingProgress({ subtotal, remaining }) {
   return (
     <div className="rounded-2xl bg-surface px-5 py-4">
       <p className="flex items-center gap-2.5 text-sm">
-        <Truck className="size-[18px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
+        <Truck className="size-4.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
         {remaining > 0 ? (
           <span>
             Add <strong className="font-semibold">{formatPrice(remaining)}</strong> more for free express shipping
@@ -100,7 +100,7 @@ export default function CartPage() {
             </span>
             <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">Your bag is empty</h1>
             <p className="mt-3 text-body leading-relaxed text-muted">
-              Nothing here yet. Explore new arrivals and best sellers — or pick up where you left off in your wishlist.
+              Nothing here yet. Explore new arrivals and best sellers, or pick up where you left off in your wishlist.
             </p>
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Button to="/shop" size="lg">
@@ -149,7 +149,7 @@ export default function CartPage() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
               {trust.map(({ Icon, text }) => (
                 <li key={text} className="flex items-center gap-2.5 text-caption text-muted">
-                  <Icon className="size-[18px] shrink-0 text-ink" strokeWidth={1.5} aria-hidden="true" />
+                  <Icon className="size-4.5 shrink-0 text-ink" strokeWidth={1.5} aria-hidden="true" />
                   {text}
                 </li>
               ))}

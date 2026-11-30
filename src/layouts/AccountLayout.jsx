@@ -60,7 +60,7 @@ export function AccountLayout() {
                     )
                   }
                 >
-                  <Icon className="hidden size-[18px] lg:block" strokeWidth={1.6} aria-hidden="true" />
+                  <Icon className="hidden size-4.5 lg:block" strokeWidth={1.6} aria-hidden="true" />
                   {label}
                 </NavLink>
               </li>
@@ -71,7 +71,7 @@ export function AccountLayout() {
                 onClick={handleSignOut}
                 className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
               >
-                <LogOut className="size-[18px]" strokeWidth={1.6} aria-hidden="true" />
+                <LogOut className="size-4.5" strokeWidth={1.6} aria-hidden="true" />
                 Sign out
               </button>
             </li>

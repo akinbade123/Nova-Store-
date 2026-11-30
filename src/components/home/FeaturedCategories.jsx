@@ -26,7 +26,7 @@ export function FeaturedCategories() {
             <li key={category.id}>
               <Link
                 to={`/shop?category=${category.slug}`}
-                className="group relative block aspect-3/4 overflow-hidden rounded-2xl bg-surface sm:aspect-[4/5] lg:aspect-[3/4]"
+                className="group relative block aspect-3/4 overflow-hidden rounded-2xl bg-surface sm:aspect-4/5 lg:aspect-[3/4]"
               >
                 <SmartImage
                   src={category.image}

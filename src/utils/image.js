@@ -3,7 +3,7 @@ const UNSPLASH = 'https://images.unsplash.com/photo-';
 /**
  * Build a sized image URL. Sample data stores Unsplash photo ids;
  * once a CDN or backend is connected, full URLs pass through untouched.
- * `zoom` with optional `x`/`y` (0–1) crops around a focal point — used for detail shots.
+ * `zoom` with optional `x`/`y` (0–1) crops around a focal point, used for detail shots.
  */
 export function imageUrl(src, { w = 800, h, zoom, x = 0.5, y = 0.5 } = {}) {
   if (!src) return '';

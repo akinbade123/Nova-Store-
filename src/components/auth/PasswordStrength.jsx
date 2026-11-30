@@ -61,7 +61,7 @@ export function PasswordStrength({ value }) {
                 {met && <Check className="size-2.5" strokeWidth={3.5} />}
               </span>
               {rule.label}
-              <span className="sr-only">{met ? ' — met' : ' — not yet met'}</span>
+              <span className="sr-only">{met ? ', met' : ', not yet met'}</span>
             </li>
           );
         })}

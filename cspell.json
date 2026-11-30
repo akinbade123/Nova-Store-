@@ -1,0 +1,21 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "NOVA",
+    "moto",
+    "colour",
+    "colours",
+    "favourite",
+    "favourites",
+    "centre",
+    "catalogue",
+    "cancelled",
+    "jewellery",
+    "organised",
+    "personalised",
+    "eyebrow",
+    "unsplash"
+  ],
+  "ignorePaths": ["node_modules", "dist", "package-lock.json"]
+}

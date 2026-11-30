@@ -23,7 +23,7 @@ const stats = [
 const commitments = [
   { Icon: Recycle, title: '100% plastic-free packaging', text: 'Recycled card, paper tape and plant-based inks since 2022.' },
   { Icon: Truck, title: 'Carbon-neutral delivery', text: 'Every shipment’s emissions are measured and offset through verified projects.' },
-  { Icon: Leaf, title: '60% recycled or organic materials', text: 'Across our apparel range today — our goal is 85% by 2028.' },
+  { Icon: Leaf, title: '60% recycled or organic materials', text: 'Across our apparel range today. Our goal is 85% by 2028.' },
 ];
 
 const roles = [
@@ -53,7 +53,7 @@ export default function AboutPage() {
       </Container>
 
       <Container className="px-3 sm:px-6 lg:px-10">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-surface sm:aspect-[16/8] lg:rounded-[32px]">
+        <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-surface sm:aspect-16/8 lg:rounded-4xl">
           <SmartImage
             src="1512436991641-6745cdb1723f"
             alt="A rail of neutral-toned shirts, knitwear and jackets in the NOVA studio"
@@ -70,7 +70,7 @@ export default function AboutPage() {
           <div className="space-y-5 text-body leading-relaxed text-ink/75">
             <p>
               We opened in 2019 as a small studio in Lagos, selling a handful of headphones and bags we’d tested for months. Customers
-              kept asking what else we’d recommend — so we kept testing, and kept saying no to most of it.
+              kept asking what else we’d recommend, so we kept testing, and kept saying no to most of it.
             </p>
             <p>
               Today our buyers in Lagos, London and Copenhagen review every product for build quality, repairability and how it feels
@@ -78,7 +78,7 @@ export default function AboutPage() {
               chosen to be lived with, not replaced.
             </p>
             <p>
-              We’re still small enough that the founders read customer reviews every week. If something isn’t right, tell us — it
+              We’re still small enough that the founders read customer reviews every week. If something isn’t right, tell us. It
               genuinely changes what we stock.
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function AboutPage() {
           {values.map(({ Icon, title, text }) => (
             <li key={title}>
               <span className="flex size-12 items-center justify-center rounded-full bg-surface">
-                <Icon className="size-[22px]" strokeWidth={1.5} aria-hidden="true" />
+                <Icon className="size-5.5" strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="mt-5 font-sans text-base font-semibold tracking-normal">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
@@ -121,8 +121,8 @@ export default function AboutPage() {
       {/* Sustainability */}
       <section id="sustainability" aria-labelledby="sustainability-heading" className="scroll-mt-24">
         <Container className="px-3 sm:px-6 lg:px-10">
-          <div className="grid overflow-hidden rounded-[24px] bg-ink text-white lg:grid-cols-2 lg:rounded-[32px]">
-            <div className="relative min-h-[300px] lg:min-h-[560px]">
+          <div className="grid overflow-hidden rounded-3xl bg-ink text-white lg:grid-cols-2 lg:rounded-4xl">
+            <div className="relative min-h-75 lg:min-h-140">
               <SmartImage src="1556905055-8f358a7a47b2" alt="Folded knitwear, denim and a watch laid out on linen" sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             <div className="p-8 sm:p-12 lg:p-16">
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 Progress we can measure.
               </h2>
               <p className="mt-4 max-w-md text-body leading-relaxed text-white/70">
-                We publish our numbers every year — including the ones we haven’t hit yet.
+                We publish our numbers every year, including the ones we haven’t hit yet.
               </p>
               <ul className="mt-10 space-y-7">
                 {commitments.map(({ Icon, title, text }) => (
@@ -188,7 +188,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <Container className="pb-20 lg:pb-28">
-        <div className="flex flex-col items-center rounded-[24px] bg-surface-warm px-6 py-14 text-center lg:rounded-[32px] lg:py-20">
+        <div className="flex flex-col items-center rounded-3xl bg-surface-warm px-6 py-14 text-center lg:rounded-4xl lg:py-20">
           <h2 className="max-w-xl text-heading font-bold leading-[1.1] tracking-tight sm:text-[44px]">Find something worth keeping.</h2>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button to="/shop" size="lg">

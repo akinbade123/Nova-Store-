@@ -78,10 +78,10 @@ export function ProductGallery({ images, name, children }) {
   }, [active]);
 
   return (
-    <div className="mx-auto w-full max-w-[560px] lg:grid lg:grid-cols-[64px_1fr] lg:gap-3 xl:grid-cols-[72px_1fr] xl:gap-4">
+    <div className="mx-auto w-full max-w-140 lg:grid lg:grid-cols-[64px_1fr] lg:gap-3 xl:grid-cols-[72px_1fr] xl:gap-4">
       {/* Main image */}
       <div
-        className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface max-sm:rounded-none lg:order-2 lg:rounded-2xl"
+        className="group relative aspect-4/5 overflow-hidden rounded-2xl bg-surface max-sm:rounded-none lg:order-2 lg:rounded-2xl"
         role="region"
         aria-roledescription="carousel"
         aria-label={`${name} images`}
@@ -100,7 +100,7 @@ export function ProductGallery({ images, name, children }) {
             <ZoomSlide
               key={index}
               image={image}
-              alt={index === 0 ? name : `${name} — detail ${index}`}
+              alt={index === 0 ? name : `${name}, detail ${index}`}
               label={`${index + 1} of ${images.length}`}
               priority={index === 0}
             />
@@ -123,7 +123,7 @@ export function ProductGallery({ images, name, children }) {
                 aria-label={label}
                 className={cn(
                   'absolute top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-md bg-white/90 shadow-soft backdrop-blur transition-opacity duration-200',
-                  'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 disabled:!opacity-0 can-hover:flex',
+                  'opacity-0 group-hover:opacity-100 focus-visible:opacity-100 disabled:opacity-0! can-hover:flex',
                   side,
                 )}
               >
@@ -148,7 +148,7 @@ export function ProductGallery({ images, name, children }) {
                 aria-label={`Show image ${index + 1}`}
                 aria-current={active === index}
                 className={cn(
-                  'block aspect-[4/5] w-16 overflow-hidden rounded-xl bg-surface transition-[box-shadow,opacity] duration-200 sm:w-[72px] lg:w-full',
+                  'block aspect-4/5 w-16 overflow-hidden rounded-xl bg-surface transition-[box-shadow,opacity] duration-200 sm:w-18 lg:w-full',
                   active === index ? 'ring-2 ring-ink ring-offset-2' : 'opacity-70 hover:opacity-100',
                 )}
               >

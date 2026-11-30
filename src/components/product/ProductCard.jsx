@@ -34,7 +34,7 @@ export function ProductCard({ product, sizes = '(min-width: 1280px) 22vw, (min-w
 
   return (
     <article className="group relative flex flex-col" aria-labelledby={`product-${product.id}`}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface">
+      <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-surface">
         <Link to={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
           <SmartImage
             src={product.images[0].src}
@@ -64,7 +64,7 @@ export function ProductCard({ product, sizes = '(min-width: 1280px) 22vw, (min-w
 
         <WishlistButton product={product} className="absolute right-3 top-3" />
 
-        {/* Desktop quick add — revealed on hover or keyboard focus */}
+        {/* Desktop quick add, revealed on hover or keyboard focus */}
         {product.inStock && !pickingSize && (
           <div className="absolute inset-x-3 bottom-3 hidden translate-y-2 opacity-0 transition-[opacity,transform] duration-300 ease-out-soft can-hover:block can-hover:group-hover:translate-y-0 can-hover:group-hover:opacity-100 can-hover:focus-within:translate-y-0 can-hover:focus-within:opacity-100">
             <button
@@ -73,13 +73,13 @@ export function ProductCard({ product, sizes = '(min-width: 1280px) 22vw, (min-w
               className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-white/95 text-caption font-semibold text-ink shadow-soft backdrop-blur transition-colors duration-200 hover:bg-ink hover:text-white"
             >
               {justAdded ? <Check className="size-4" /> : <Plus className="size-4" />}
-              {justAdded ? 'Added to bag' : needsSize ? 'Quick add — select size' : 'Quick add'}
+              {justAdded ? 'Added to bag' : needsSize ? 'Quick add: select size' : 'Quick add'}
               <span className="sr-only"> {product.name}</span>
             </button>
           </div>
         )}
 
-        {/* Touch quick add — always visible */}
+        {/* Touch quick add, always visible */}
         {product.inStock && !pickingSize && (
           <button
             type="button"
@@ -87,7 +87,7 @@ export function ProductCard({ product, sizes = '(min-width: 1280px) 22vw, (min-w
             aria-label={`Quick add ${product.name} to bag`}
             className="absolute bottom-3 right-3 inline-flex size-9 items-center justify-center rounded-md bg-white text-ink shadow-soft transition-transform active:scale-95 can-hover:hidden"
           >
-            {justAdded ? <Check className="size-[18px]" /> : <ShoppingBag className="size-[18px]" strokeWidth={1.75} />}
+            {justAdded ? <Check className="size-4.5" /> : <ShoppingBag className="size-4.5" strokeWidth={1.75} />}
           </button>
         )}
 
@@ -159,7 +159,7 @@ export function ProductCard({ product, sizes = '(min-width: 1280px) 22vw, (min-w
 export function ProductCardSkeleton() {
   return (
     <div aria-hidden="true">
-      <div className="skeleton aspect-[4/5] rounded-xl" />
+      <div className="skeleton aspect-4/5 rounded-xl" />
       <div className="space-y-2.5 pt-4">
         <div className="skeleton h-3 w-16 rounded" />
         <div className="skeleton h-4 w-4/5 rounded" />

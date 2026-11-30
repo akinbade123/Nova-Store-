@@ -65,7 +65,7 @@ export default function LegalPage() {
 
           <p className="mt-8 flex items-start gap-3 rounded-2xl bg-surface p-4 text-caption leading-relaxed text-ink/75">
             <Info className="mt-px size-4 shrink-0" aria-hidden="true" />
-            Sample policy text for this storefront design. It is not legal advice — replace it with policies reviewed by a qualified
+            Sample policy text for this storefront design. It is not legal advice. Replace it with policies reviewed by a qualified
             lawyer before launch.
           </p>
 

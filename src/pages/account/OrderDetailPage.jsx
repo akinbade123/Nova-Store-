@@ -211,7 +211,7 @@ export default function OrderDetailPage() {
             {order.items.map((item) => (
               <li key={item.productId + (item.size ?? '') + (item.color ?? '')} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
                 <Link to={`/product/${item.slug}`} className="shrink-0">
-                  <img src={imageUrl(item.image, { w: 144, h: 180 })} alt={item.name} className="h-[90px] w-[72px] rounded-xl bg-surface object-cover" />
+                  <img src={imageUrl(item.image, { w: 144, h: 180 })} alt={item.name} className="h-22.5 w-18 rounded-xl bg-surface object-cover" />
                 </Link>
                 <div className="min-w-0 flex-1">
                   <Link to={`/product/${item.slug}`} className="text-sm font-medium underline-offset-4 hover:underline">

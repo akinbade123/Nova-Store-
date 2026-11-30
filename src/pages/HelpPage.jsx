@@ -25,7 +25,7 @@ const validate = (values) => {
   if (!values.email.trim()) errors.email = 'Enter your email address';
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = 'Enter a valid email, like name@example.com';
   if (!values.topic) errors.topic = 'Choose what your message is about';
-  if (values.message.trim().length < 20) errors.message = 'Tell us a little more — at least 20 characters';
+  if (values.message.trim().length < 20) errors.message = 'Tell us a little more (at least 20 characters)';
   return errors;
 };
 
@@ -56,9 +56,9 @@ function ContactForm({ onReset }) {
 
   if (status.state === 'sent') {
     return (
-      <div role="status" className="flex flex-col items-start rounded-3xl bg-success/[0.06] p-8 ring-1 ring-inset ring-success/20">
+      <div role="status" className="flex flex-col items-start rounded-3xl bg-success/6 p-8 ring-1 ring-inset ring-success/20">
         <CircleCheck className="size-8 text-success" strokeWidth={1.5} aria-hidden="true" />
-        <h3 className="mt-5 text-xl font-semibold">Message sent — thank you</h3>
+        <h3 className="mt-5 text-xl font-semibold">Message sent. Thank you</h3>
         <p className="mt-2 text-body leading-relaxed text-ink/75">
           Your reference is <span className="font-semibold text-ink">{status.ticket}</span>. We’ve emailed a copy to{' '}
           <span className="font-medium text-ink">{form.values.email.trim()}</span> and will reply within a few hours (Monday to Saturday).
@@ -73,7 +73,7 @@ function ContactForm({ onReset }) {
   return (
     <form onSubmit={submit} noValidate className="rounded-3xl p-6 ring-1 ring-inset ring-line sm:p-8">
       {status.state === 'error' && (
-        <p role="alert" className="mb-6 flex items-start gap-2 rounded-xl bg-danger/[0.06] p-3.5 text-sm text-danger">
+        <p role="alert" className="mb-6 flex items-start gap-2 rounded-xl bg-danger/6 p-3.5 text-sm text-danger">
           <CircleAlert className="mt-px size-4 shrink-0" aria-hidden="true" />
           {status.message}
         </p>
@@ -151,7 +151,7 @@ export default function HelpPage() {
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Help centre' }]} />
           <div className="mx-auto max-w-2xl pt-10 text-center lg:pt-14">
             <h1 className="text-title font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">How can we help?</h1>
-            <p className="mt-4 text-body text-muted sm:text-base">Search our answers, or get in touch — real people reply within hours.</p>
+            <p className="mt-4 text-body text-muted sm:text-base">Search our answers, or get in touch. Real people reply within hours.</p>
             <form role="search" onSubmit={(event) => event.preventDefault()} className="mt-8">
               <label className="mx-auto flex h-14 max-w-xl items-center gap-3 rounded-md bg-white px-5 shadow-soft ring-1 ring-line transition focus-within:ring-2 focus-within:ring-ink">
                 <Search className="size-5 shrink-0 text-muted" strokeWidth={1.75} aria-hidden="true" />
@@ -250,7 +250,7 @@ export default function HelpPage() {
               </p>
               <ul className="mt-8 space-y-3">
                 {[
-                  { Icon: MessageCircle, title: 'Send a message', text: 'Use the form — fastest for order questions', href: '#contact-form' },
+                  { Icon: MessageCircle, title: 'Send a message', text: 'The fastest way to ask about an order', href: '#contact-form' },
                   { Icon: Mail, title: contactEmail.support, text: 'We reply within 4 hours', href: `mailto:${contactEmail.support}` },
                   { Icon: Phone, title: '+1 (800) 555-0199', text: 'Mon–Sat, 8am–8pm', href: 'tel:+18005550199' },
                 ].map(({ Icon, title, text, href }) => (

@@ -10,7 +10,7 @@ import { useWishlist } from '../../context/WishlistContext';
 import { useUI } from '../../context/UIContext';
 import { cn } from '../../utils/cn';
 
-const iconProps = { className: 'size-[21px]', strokeWidth: 1.6 };
+const iconProps = { className: 'size-5.25', strokeWidth: 1.6 };
 
 /** Always-visible search field; submits to the shop with a ?q= query. */
 function NavSearch({ className }) {
@@ -64,7 +64,7 @@ export function Navbar() {
         scrolled ? 'border-line shadow-[0_1px_12px_rgb(0_0_0/0.03)]' : 'border-transparent',
       )}
     >
-      <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-4 lg:h-[72px] lg:px-10">
+      <div className="mx-auto grid h-16 max-w-360 grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-4 lg:h-18 lg:px-10">
         {/* Left: mobile controls / desktop logo */}
         <div className="flex items-center">
           <IconButton label="Open menu" onClick={openMenu} className="lg:hidden">

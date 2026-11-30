@@ -184,7 +184,7 @@ export const products = [
     isFeatured: true,
     isBestSeller: true,
     createdAt: '2026-09-30',
-    description: 'Brushed-back fleece, a double-layer hood and ribbed cuffs — the hoodie you reach for first.',
+    description: 'Brushed-back fleece, a double-layer hood and ribbed cuffs. The hoodie you reach for first.',
   }),
   p({
     id: 'p-104',

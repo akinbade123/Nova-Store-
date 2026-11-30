@@ -21,7 +21,7 @@ import { cn } from '../../utils/cn';
 function SizeGuideSheet({ guide, open, onClose }) {
   if (!guide) return null;
   return (
-    <Sheet open={open} onClose={onClose} title={guide.title} className="sm:max-w-[480px]">
+    <Sheet open={open} onClose={onClose} title={guide.title} className="sm:max-w-120">
       <div className="px-5 py-6 sm:px-6">
         <p className="text-sm leading-relaxed text-muted">{guide.note}</p>
         <div className="mt-6 overflow-hidden rounded-xl ring-1 ring-line">
@@ -146,7 +146,7 @@ export function ProductPurchase({ product }) {
         </Link>
         {product.badge && <Badge tone="dark">{product.badge}</Badge>}
       </div>
-      <h1 className="mt-3 text-heading font-bold leading-[1.1] tracking-[-0.025em] sm:text-4xl">{product.name}</h1>
+      <h1 className="mt-3 text-heading font-bold leading-[1.1] tracking-tight sm:text-4xl">{product.name}</h1>
       <a href="#reviews" className="mt-3 inline-flex items-center gap-2 underline-offset-4 hover:underline">
         <Rating value={product.rating} size="md" />
         <span className="text-caption text-muted">
@@ -239,7 +239,7 @@ export function ProductPurchase({ product }) {
                     setSizeError(false);
                   }}
                   className={cn(
-                    'h-12 rounded-xl text-sm font-medium ring-1 ring-inset transition-colors duration-150 disabled:cursor-not-allowed disabled:text-subtle disabled:line-through',
+                    'h-11 rounded-md text-sm font-medium ring-1 ring-inset transition-colors duration-150 disabled:cursor-not-allowed disabled:text-subtle disabled:line-through',
                     size === option
                       ? 'bg-ink text-white ring-ink'
                       : sizeError
@@ -269,7 +269,7 @@ export function ProductPurchase({ product }) {
           {!product.inStock ? (
             <span className="text-muted">Out of stock</span>
           ) : lowStock ? (
-            <span className="font-medium text-sale">Only {product.stockCount} left — order soon</span>
+            <span className="font-medium text-sale">Only {product.stockCount} left. Order soon</span>
           ) : (
             <span>In stock, ready to ship</span>
           )}
@@ -281,7 +281,7 @@ export function ProductPurchase({ product }) {
             <div className="flex flex-col gap-3">
               <div className="flex gap-3">
                 <QuantitySelector value={quantity} onChange={setQuantity} max={maxQuantity} size="lg" />
-                <Button size="lg" className="flex-1" onClick={handleAdd}>
+                <Button className="flex-1" onClick={handleAdd}>
                   Add to bag
                 </Button>
                 <button
@@ -289,19 +289,19 @@ export function ProductPurchase({ product }) {
                   onClick={handleWishlist}
                   aria-pressed={saved}
                   aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
-                  className="inline-flex size-13 shrink-0 items-center justify-center rounded-md ring-1 ring-inset ring-line-strong transition-colors hover:ring-ink"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-md ring-1 ring-inset ring-line-strong transition-colors hover:ring-ink"
                 >
                   <Heart className={cn('size-5', saved && 'fill-sale text-sale')} strokeWidth={1.75} />
                 </button>
               </div>
-              <Button size="lg" variant="accent" fullWidth onClick={handleBuyNow}>
+              <Button variant="accent" fullWidth onClick={handleBuyNow}>
                 Buy now
               </Button>
             </div>
           ) : (
             <div className="flex gap-3">
               <Button
-                size="lg"
+                size="md"
                 variant="secondary"
                 className="flex-1"
                 disabled={notified}
@@ -317,7 +317,7 @@ export function ProductPurchase({ product }) {
                 onClick={handleWishlist}
                 aria-pressed={saved}
                 aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
-                className="inline-flex size-13 shrink-0 items-center justify-center rounded-md ring-1 ring-inset ring-line-strong hover:ring-ink"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md ring-1 ring-inset ring-line-strong hover:ring-ink"
               >
                 <Heart className={cn('size-5', saved && 'fill-sale text-sale')} strokeWidth={1.75} />
               </button>
