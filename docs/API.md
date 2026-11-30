@@ -524,7 +524,7 @@ Called by the payment provider, not the frontend.
 - Record each event ID once in `payment_events`, so a repeated delivery has no effect.
 - On a successful charge:
   - Mark the order `paid`, which the API shows as `Processing`.
-  - Reduce stock with a conditional update. If stock ran out, refund automatically and mark the order `cancelled`.
+  - Reduce stock with `takeStock` (`server/src/modules/orders/stock.ts`), in the same transaction that marks the order paid. It is all or nothing and safe when orders race for the last item. If it throws `out_of_stock`, refund automatically and mark the order `cancelled`.
   - Send the confirmation email.
 - On a failed charge, mark the order `payment_failed`.
 
