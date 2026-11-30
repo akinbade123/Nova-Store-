@@ -33,7 +33,7 @@ export function WishlistButton({ product, className }) {
       )}
     >
       <Heart
-        className={cn('size-[17px] transition-colors duration-200', saved && 'fill-sale text-sale')}
+        className={cn('size-4.25 transition-colors duration-200', saved && 'fill-sale text-sale')}
         strokeWidth={1.75}
       />
     </button>

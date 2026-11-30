@@ -109,7 +109,7 @@ export const legalDocs = {
         id: 'essential',
         title: 'Essential cookies',
         body: [
-          'Needed for the store to work — for example remembering your bag, keeping you signed in and protecting checkout. These cannot be switched off.',
+          'Needed for the store to work, for example remembering your bag, keeping you signed in and protecting checkout. These cannot be switched off.',
         ],
       },
       {

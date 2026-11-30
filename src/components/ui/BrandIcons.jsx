@@ -51,7 +51,7 @@ export const paymentMethods = [
   {
     name: 'Visa',
     mark: (
-      <svg viewBox="0 0 48 16" className="h-[11px]" aria-hidden="true">
+      <svg viewBox="0 0 48 16" className="h-2.75" aria-hidden="true">
         <text x="0" y="14" fontFamily="Arial, sans-serif" fontSize="17" fontStyle="italic" fontWeight="900" fill="#1a1f71">VISA</text>
       </svg>
     ),
@@ -59,7 +59,7 @@ export const paymentMethods = [
   {
     name: 'Mastercard',
     mark: (
-      <svg viewBox="0 0 32 20" className="h-[16px]" aria-hidden="true">
+      <svg viewBox="0 0 32 20" className="h-4" aria-hidden="true">
         <circle cx="12" cy="10" r="8" fill="#eb001b" />
         <circle cx="20" cy="10" r="8" fill="#f79e1b" />
         <path d="M16 3.07a8 8 0 0 1 0 13.86 8 8 0 0 1 0-13.86Z" fill="#ff5f00" />
@@ -86,8 +86,8 @@ export const paymentMethods = [
   {
     name: 'Apple Pay',
     mark: (
-      <span className="flex items-center gap-[2px] text-[9px] font-semibold tracking-tight text-black">
-        <svg viewBox="0 0 14 17" className="h-[10px] w-auto" fill="currentColor" aria-hidden="true">
+      <span className="flex items-center gap-0.5 text-[9px] font-semibold tracking-tight text-black">
+        <svg viewBox="0 0 14 17" className="h-2.5 w-auto" fill="currentColor" aria-hidden="true">
           <path d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.6c-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.8-.7A4.1 4.1 0 0 0 1 6.6c-1.5 2.6-.4 6.4 1 8.5.7 1 1.6 2.2 2.7 2.1 1-.1 1.5-.7 2.8-.7s1.6.7 2.8.7c1.1 0 1.9-1 2.6-2.1a9 9 0 0 0 1.2-2.4A3.7 3.7 0 0 1 11.6 9ZM9.5 2.9A3.6 3.6 0 0 0 10.4 0a3.8 3.8 0 0 0-2.5 1.3 3.5 3.5 0 0 0-.9 2.6 3.1 3.1 0 0 0 2.5-1Z" />
         </svg>
         Pay

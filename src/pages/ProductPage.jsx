@@ -21,7 +21,7 @@ import { discountPercent } from '../utils/format';
 function ProductSkeleton() {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16" aria-busy="true" aria-label="Loading product">
-      <div className="mx-auto w-full max-w-[560px] lg:col-span-6 lg:grid lg:grid-cols-[64px_1fr] lg:gap-3 xl:grid-cols-[72px_1fr] xl:gap-4">
+      <div className="mx-auto w-full max-w-140 lg:col-span-6 lg:grid lg:grid-cols-[64px_1fr] lg:gap-3 xl:grid-cols-[72px_1fr] xl:gap-4">
         <div className="hidden flex-col gap-3 lg:flex">
           {Array.from({ length: 4 }, (_, i) => <div key={i} className="skeleton aspect-4/5 rounded-xl" />)}
         </div>
@@ -38,8 +38,8 @@ function ProductSkeleton() {
         <div className="flex gap-3 pt-6">
           {Array.from({ length: 5 }, (_, i) => <Skeleton key={i} className="h-12 flex-1 rounded-xl" />)}
         </div>
-        <Skeleton className="mt-4 h-13 w-full rounded-md" />
-        <Skeleton className="h-13 w-full rounded-md" />
+        <Skeleton className="mt-4 h-11 w-full rounded-md" />
+        <Skeleton className="h-11 w-full rounded-md" />
       </div>
     </div>
   );

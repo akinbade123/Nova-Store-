@@ -29,7 +29,7 @@ export function useLocalStorage(key, initialValue) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      /* storage unavailable (private mode / quota) — keep in-memory state */
+      /* storage unavailable (private mode / quota), keep in-memory state */
     }
   }, [key, value]);
 

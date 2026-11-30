@@ -113,7 +113,7 @@ export default function RegisterPage() {
             />
           </div>
         </fieldset>
-        <Button type="submit" size="lg" fullWidth loading={submitting} disabled={cooldown.secondsLeft > 0} className="!mt-8">
+        <Button type="submit" size="lg" fullWidth loading={submitting} disabled={cooldown.secondsLeft > 0} className="mt-8!">
           {cooldown.secondsLeft > 0 ? `Try again in ${waitLabel(cooldown.secondsLeft)}` : 'Create account'}
         </Button>
       </form>

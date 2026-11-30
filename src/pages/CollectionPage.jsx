@@ -54,7 +54,7 @@ export default function CollectionPage() {
       {/* Hero */}
       <section className="pt-3 sm:pt-4 lg:pt-6">
         <Container className="px-3 sm:px-6 lg:px-10">
-          <div className="relative isolate flex min-h-[420px] items-end overflow-hidden rounded-[24px] bg-ink sm:min-h-[460px] lg:min-h-[520px] lg:rounded-[32px]">
+          <div className="relative isolate flex min-h-105 items-end overflow-hidden rounded-3xl bg-ink sm:min-h-115 lg:min-h-130 lg:rounded-4xl">
             {collection ? (
               <>
                 <SmartImage
@@ -64,7 +64,7 @@ export default function CollectionPage() {
                   sizes="(min-width: 1440px) 1400px, 100vw"
                   widths={[640, 960, 1280, 1600, 2000]}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/30 lg:to-transparent" aria-hidden="true" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/10 lg:bg-linear-to-r lg:from-black/75 lg:via-black/30 lg:to-transparent" aria-hidden="true" />
                 <div className="relative z-10 max-w-2xl px-6 pb-8 text-white sm:px-10 sm:pb-12 lg:px-16 lg:pb-16">
                   <Breadcrumbs
                     items={[{ label: 'Home', to: '/' }, { label: 'Collections', to: '/collections' }, { label: collection.name }]}
@@ -92,7 +92,7 @@ export default function CollectionPage() {
           <p className="text-sm text-muted" aria-live="polite">
             {current ? `${current.products.length} products` : 'Loading products…'}
           </p>
-          <SortSelect value={sort} onChange={setSort} className="w-[210px] sm:w-[240px]" />
+          <SortSelect value={sort} onChange={setSort} className="w-52.5 sm:w-60" />
         </div>
 
         <div
@@ -119,7 +119,7 @@ export default function CollectionPage() {
             {others.map((item) => (
               <li key={item.slug}>
                 <Link to={`/collections/${item.slug}`} className="group block">
-                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-surface">
+                  <div className="aspect-4/3 overflow-hidden rounded-2xl bg-surface">
                     <img
                       src={imageUrl(item.image, { w: 640, h: 480 })}
                       alt=""

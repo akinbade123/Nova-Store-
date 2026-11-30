@@ -125,7 +125,7 @@ export default function ForgotPasswordPage() {
         <fieldset disabled={status === 'sending'}>
           <TextField label="Email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" {...form.field('email')} />
         </fieldset>
-        <Button type="submit" size="lg" fullWidth loading={status === 'sending'} disabled={cooldown > 0} className="!mt-8">
+        <Button type="submit" size="lg" fullWidth loading={status === 'sending'} disabled={cooldown > 0} className="mt-8!">
           {cooldown > 0 ? `Try again in ${waitLabel(cooldown)}` : 'Send reset link'}
         </Button>
       </form>

@@ -57,7 +57,7 @@ export function Footer() {
           <div className="md:col-span-12 lg:col-span-4">
             <Logo inverse />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
-              NOVA brings together considered electronics, fashion, accessories and home goods — chosen for quality,
+              NOVA brings together considered electronics, fashion, accessories and home goods, chosen for quality,
               built to last, and delivered with care.
             </p>
             <ul className="mt-6 flex items-center gap-2" aria-label="NOVA on social media">

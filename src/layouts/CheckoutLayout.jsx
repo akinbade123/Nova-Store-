@@ -17,12 +17,12 @@ export function CheckoutLayout() {
     <div className="flex min-h-dvh flex-col bg-white">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to content
       </a>
       <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-10">
+        <div className="mx-auto flex h-16 max-w-360 items-center justify-between px-4 sm:px-6 lg:h-18 lg:px-10">
           <Logo />
           <p className="flex items-center gap-2 text-caption font-medium text-muted">
             <Lock className="size-4 text-ink" strokeWidth={1.75} aria-hidden="true" />
@@ -34,7 +34,7 @@ export function CheckoutLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-360 flex-col gap-3 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><Link to="/help#returns" className="hover:text-ink">Refund policy</Link></li>
             <li><Link to="/help#shipping" className="hover:text-ink">Shipping</Link></li>

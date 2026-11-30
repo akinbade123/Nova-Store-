@@ -11,7 +11,7 @@ export const faqSections = [
       },
       {
         q: 'Can I change or cancel my order?',
-        a: 'Orders can be cancelled until they ship — usually within a few hours. Go to Account → Orders, open the order and choose “Cancel order”. If it has already shipped, you can return it free once it arrives.',
+        a: 'Orders can be cancelled until they ship, usually within a few hours. Go to Account → Orders, open the order and choose “Cancel order”. If it has already shipped, you can return it free once it arrives.',
       },
       {
         q: 'I checked out as a guest. Can I still see my order?',
@@ -26,7 +26,7 @@ export const faqSections = [
     questions: [
       {
         q: 'How much does shipping cost?',
-        a: 'Standard (3–5 business days) is $4.95 and Express (1–2 business days) is $9.95 — both are free on orders over $100. Next-day delivery is $19.95 when ordered before 2pm.',
+        a: 'Standard (3–5 business days) is $4.95 and Express (1–2 business days) is $9.95. Both are free on orders over $100. Next-day delivery is $19.95 when ordered before 2pm.',
       },
       {
         q: 'Which countries do you ship to?',
@@ -34,7 +34,7 @@ export const faqSections = [
       },
       {
         q: 'My order hasn’t arrived. What should I do?',
-        a: 'Check the tracking link first — couriers occasionally update late. If it’s more than two business days past the estimated date, contact us with your order number and we’ll chase it or send a replacement.',
+        a: 'Check the tracking link first, as couriers occasionally update late. If it’s more than two business days past the estimated date, contact us with your order number and we’ll chase it or send a replacement.',
       },
     ],
   },

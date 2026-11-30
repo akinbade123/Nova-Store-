@@ -43,7 +43,7 @@ export function AuthLayout() {
           </Link>
         </header>
 
-        <main id="main" className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-12 lg:py-16">
+        <main id="main" className="mx-auto flex w-full max-w-105 flex-1 flex-col justify-center py-12 lg:py-16">
           <Outlet />
         </main>
 
@@ -66,7 +66,7 @@ export function AuthLayout() {
             widths={[800, 1200, 1600]}
             imgClassName="object-[60%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-black/10" />
           <div className="absolute inset-x-0 bottom-0 p-10 text-white xl:p-14">
             <p className="eyebrow text-white/70">NOVA Members</p>
             <p className="mt-4 max-w-md font-display text-4xl font-bold leading-[1.08] tracking-tight xl:text-5xl">

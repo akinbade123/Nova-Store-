@@ -2,7 +2,7 @@ import { Minus, Plus } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 export function QuantitySelector({ value, onChange, min = 1, max = 10, size = 'md', label = 'Quantity', className }) {
-  const dims = size === 'lg' ? 'h-13 [&>button]:size-13' : 'h-10 [&>button]:size-10';
+  const dims = size === 'lg' ? 'h-11 [&>button]:size-11' : 'h-10 [&>button]:size-10';
   return (
     <div
       role="group"

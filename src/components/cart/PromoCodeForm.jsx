@@ -103,7 +103,7 @@ export function PromoCodeForm() {
             <button
               type="submit"
               disabled={loading || !code.trim()}
-              className="inline-flex h-11 min-w-[84px] items-center justify-center rounded-md bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-ink-soft disabled:bg-ink/30"
+              className="inline-flex h-11 min-w-21 items-center justify-center rounded-md bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-ink-soft disabled:bg-ink/30"
             >
               {loading ? (
                 <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" aria-label="Applying" />

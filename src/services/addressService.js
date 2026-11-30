@@ -33,7 +33,7 @@ const DEMO_ADDRESSES = [
   },
 ];
 
-/** Synchronous read — also used by checkout to prefill the default address. */
+/** Synchronous read, also used by checkout to prefill the default address. */
 export function readAddresses(userId) {
   if (!userId) return [];
   try {

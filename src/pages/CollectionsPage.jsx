@@ -16,7 +16,7 @@ function CollectionCard({ collection, featured = false }) {
       to={`/collections/${collection.slug}`}
       className={cn(
         'group relative isolate flex overflow-hidden rounded-3xl bg-ink',
-        featured ? 'min-h-[460px] sm:min-h-[520px] lg:min-h-[600px]' : 'min-h-[380px] sm:min-h-[440px]',
+        featured ? 'min-h-115 sm:min-h-130 lg:min-h-150' : 'min-h-95 sm:min-h-110',
       )}
     >
       <SmartImage
@@ -24,9 +24,9 @@ function CollectionCard({ collection, featured = false }) {
         alt=""
         sizes={featured ? '(min-width: 1440px) 1360px, 100vw' : '(min-width: 1024px) 50vw, 100vw'}
         widths={[640, 960, 1280, 1600]}
-        imgClassName="transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.03]"
+        imgClassName="transition-transform duration-1200 ease-out-soft group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/5" aria-hidden="true" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-black/5" aria-hidden="true" />
       <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-6 p-6 text-white sm:p-8 lg:p-10">
         <div className="max-w-xl">
           <p className="eyebrow text-white/75">{collection.eyebrow}</p>
@@ -57,7 +57,7 @@ export default function CollectionsPage() {
       <header className="mt-6 max-w-2xl lg:mt-8">
         <h1 className="text-title font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Collections</h1>
         <p className="mt-4 text-body leading-relaxed text-muted sm:text-base">
-          Edits put together by the NOVA team — for the season, for the way you work, and for the people on your list.
+          Edits put together by the NOVA team for the season, for the way you work, and for the people on your list.
         </p>
       </header>
 

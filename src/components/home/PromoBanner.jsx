@@ -28,14 +28,14 @@ export function PromoBanner() {
               living in.
             </h2>
             <p className="mt-5 max-w-md text-body leading-relaxed text-white/80 sm:text-base">
-              Up to 30% off knitwear, outerwear and everyday essentials — cut from softer fabrics for the colder months.
+              Up to 30% off knitwear, outerwear and everyday essentials, cut from softer fabrics for the colder months.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button to="/collections/autumn-edit" variant="inverse" size="lg" className="group">
+              <Button to="/collections/autumn-edit" variant="inverse" className="group">
                 Shop Collection
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </Button>
-              <Button to="/shop?category=fashion" variant="outline-inverse" size="lg">
+              <Button to="/shop?category=fashion" variant="outline-inverse">
                 Shop all fashion
               </Button>
             </div>

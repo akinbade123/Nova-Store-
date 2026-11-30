@@ -30,7 +30,7 @@ function useHeading(filters) {
   }
   return {
     title: 'Shop all',
-    description: 'Electronics, fashion, accessories and home goods — chosen for quality and made to last.',
+    description: 'Electronics, fashion, accessories and home goods, chosen for quality and made to last.',
     crumb: null,
   };
 }
@@ -61,7 +61,7 @@ function ShopSearch({ value, onSearch, className }) {
       className={className}
     >
       <label className="flex h-11 items-center gap-2.5 rounded-md bg-surface px-4 ring-1 ring-transparent transition focus-within:bg-white focus-within:ring-ink">
-        <Search className="size-[18px] shrink-0 text-muted" strokeWidth={1.75} aria-hidden="true" />
+        <Search className="size-4.5 shrink-0 text-muted" strokeWidth={1.75} aria-hidden="true" />
         <span className="sr-only">Search products</span>
         <input
           type="search"
@@ -143,7 +143,7 @@ export default function ShopPage() {
             />
           </div>
 
-          {/* Category shortcuts — touch & tablet, where the sidebar is hidden */}
+          {/* Category shortcuts, touch & tablet, where the sidebar is hidden */}
           <nav aria-label="Categories" className="no-scrollbar -mx-4 mt-6 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:hidden">
             <ul className="flex gap-2">
               {[{ slug: null, name: 'All' }, ...categories].map((category) => {
@@ -171,7 +171,7 @@ export default function ShopPage() {
         </header>
       </Container>
 
-      {/* Toolbar — sticks under the navbar on small screens */}
+      {/* Toolbar, sticks under the navbar on small screens */}
       <div className="sticky top-16 z-30 border-y border-line bg-white/90 backdrop-blur-xl lg:static lg:border-b-0 lg:bg-white">
         <Container className="flex h-14 items-center justify-between gap-3 lg:h-16">
           <div className="flex items-center gap-4">
@@ -196,9 +196,9 @@ export default function ShopPage() {
               className="hidden h-10 items-center gap-2 rounded-md pr-2 text-sm font-medium hover:text-ink lg:inline-flex"
             >
               {sidebarVisible ? (
-                <PanelLeftClose className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                <PanelLeftClose className="size-4.5" strokeWidth={1.75} aria-hidden="true" />
               ) : (
-                <PanelLeftOpen className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                <PanelLeftOpen className="size-4.5" strokeWidth={1.75} aria-hidden="true" />
               )}
               {sidebarVisible ? 'Hide filters' : 'Show filters'}
             </button>
@@ -206,7 +206,7 @@ export default function ShopPage() {
               {firstLoad ? 'Loading products…' : `${total} ${total === 1 ? 'product' : 'products'}`}
             </p>
           </div>
-          <SortSelect value={filters.sort} onChange={(sort) => update({ sort })} className="w-[210px] sm:w-[240px]" />
+          <SortSelect value={filters.sort} onChange={(sort) => update({ sort })} className="w-52.5 sm:w-60" />
         </Container>
       </div>
 
@@ -287,7 +287,7 @@ export default function ShopPage() {
                     <p className="text-sm text-muted" aria-live="polite">
                       Showing <span className="font-medium text-ink">{items.length}</span> of {total} products
                     </p>
-                    <div className="mt-3 h-[3px] w-48 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                    <div className="mt-3 h-0.75 w-48 overflow-hidden rounded-full bg-line" aria-hidden="true">
                       <div
                         className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out-soft"
                         style={{ width: `${(items.length / total) * 100}%` }}

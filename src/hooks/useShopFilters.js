@@ -38,7 +38,7 @@ const toNumber = (value) => {
   return Number.isFinite(number) && number >= 0 ? number : null;
 };
 
-/** Shop filters stored in the URL query string — shareable, bookmarkable and back-button friendly. */
+/** Shop filters stored in the URL query string, shareable, bookmarkable and back-button friendly. */
 export function useShopFilters() {
   const [params, setParams] = useSearchParams();
 

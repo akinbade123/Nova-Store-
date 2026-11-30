@@ -10,7 +10,7 @@ const categoryDefaults = {
     specs: [
       ['Connectivity', 'Bluetooth 5.3, USB-C'],
       ['Battery', 'Up to 30 hours'],
-      ['Charging', 'USB-C fast charge — 10 min for 3 hours'],
+      ['Charging', 'USB-C fast charge, 10 min for 3 hours'],
       ['Weight', '250 g'],
       ['Warranty', '2 years'],
       ['In the box', 'Device, USB-C cable, quick-start guide'],
@@ -19,7 +19,7 @@ const categoryDefaults = {
     sizeGuide: null,
   },
   fashion: {
-    highlights: ['Responsibly sourced materials', 'True to size — see size guide', 'Free returns within 30 days'],
+    highlights: ['Responsibly sourced materials', 'True to size, see size guide', 'Free returns within 30 days'],
     specs: [
       ['Material', '100% organic cotton'],
       ['Fit', 'Relaxed, true to size'],
@@ -45,7 +45,7 @@ const categoryDefaults = {
     specs: [
       ['Material', 'Solid oak and steel'],
       ['Dimensions', 'W 80 × D 50 × H 45 cm'],
-      ['Assembly', 'Minimal — tools included'],
+      ['Assembly', 'Minimal, tools included'],
       ['Warranty', '5 years on frame'],
     ],
     care: 'Dust regularly with a soft cloth. Keep out of direct sunlight to protect the finish.',
@@ -65,7 +65,7 @@ const overrides = {
       ['Driver', '40 mm dynamic'],
       ['Noise cancellation', 'Adaptive hybrid ANC'],
       ['Battery', 'Up to 40 hours (ANC on)'],
-      ['Charging', 'USB-C — 10 min for 5 hours'],
+      ['Charging', 'USB-C, 10 min for 5 hours'],
       ['Connectivity', 'Bluetooth 5.3, multipoint'],
       ['Weight', '254 g'],
       ['In the box', 'Headphones, carry case, USB-C cable, 3.5 mm cable'],
@@ -85,7 +85,7 @@ const overrides = {
     specs: [
       ['Outer', '100% lambskin leather'],
       ['Lining', '100% viscose satin'],
-      ['Fit', 'Slim — size up for layering'],
+      ['Fit', 'Slim, size up for layering'],
       ['Origin', 'Made in Turkey'],
       ['Care', 'Specialist leather clean only'],
     ],
@@ -193,7 +193,7 @@ const reviewPool = {
     [3, 'Nice, runs a little long', 'Good material, but the length was longer than I expected on me.'],
   ],
   accessories: [
-    [5, 'Exceeded expectations', 'The craftsmanship is superb — it looks and feels far more expensive than it is.'],
+    [5, 'Exceeded expectations', 'The craftsmanship is superb. It looks and feels far more expensive than it is.'],
     [5, 'Perfect gift', 'Bought as a gift and it arrived beautifully packaged. They loved it.'],
     [4, 'Very happy', 'Solid build and thoughtful details. Took a week or two to break in.'],
     [5, 'Use it every day', 'Holds up perfectly to daily use. Still looks brand new after months.'],

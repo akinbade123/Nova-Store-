@@ -48,7 +48,7 @@ export function Sheet({ open, onClose, side = 'right', title, label, headerExtra
   if (!open) return null;
 
   return createPortal(
-    <div className={cn('fixed inset-0 z-[60]', side === 'center' && 'flex items-end justify-center sm:items-center sm:p-6')}>
+    <div className={cn('fixed inset-0 z-60', side === 'center' && 'flex items-end justify-center sm:items-center sm:p-6')}>
       <div className="absolute inset-0 animate-fade-in bg-ink/30 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
@@ -60,7 +60,7 @@ export function Sheet({ open, onClose, side = 'right', title, label, headerExtra
           'flex w-full flex-col bg-white shadow-lift outline-none',
           side === 'center'
             ? 'relative max-h-[92dvh] max-w-lg animate-slide-up overflow-hidden rounded-t-3xl sm:rounded-3xl'
-            : cn('absolute inset-y-0 max-w-[440px]', side === 'right' ? 'right-0 animate-slide-in-right' : 'left-0 animate-slide-in-left'),
+            : cn('absolute inset-y-0 max-w-110', side === 'right' ? 'right-0 animate-slide-in-right' : 'left-0 animate-slide-in-left'),
           className,
         )}
       >

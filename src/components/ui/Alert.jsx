@@ -3,8 +3,8 @@ import { CircleAlert, CircleCheck, Info } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 const tones = {
-  error: { Icon: CircleAlert, box: 'bg-danger/[0.05] text-danger ring-danger/25' },
-  success: { Icon: CircleCheck, box: 'bg-success/[0.06] text-success ring-success/25' },
+  error: { Icon: CircleAlert, box: 'bg-danger/5 text-danger ring-danger/25' },
+  success: { Icon: CircleCheck, box: 'bg-success/6 text-success ring-success/25' },
   info: { Icon: Info, box: 'bg-surface text-ink ring-line-strong' },
 };
 

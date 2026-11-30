@@ -59,7 +59,7 @@ function WishlistItem({ product }) {
 
   return (
     <li className="flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface">
+      <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-surface">
         <Link to={href} tabIndex={-1} aria-hidden="true" className="group absolute inset-0">
           <SmartImage
             src={product.images[0].src}
@@ -68,7 +68,7 @@ function WishlistItem({ product }) {
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
             imgClassName={cn(
               'transition-transform duration-700 ease-out-soft can-hover:group-hover:scale-[1.03]',
-              !product.inStock && 'opacity-60 grayscale-[30%]',
+              !product.inStock && 'opacity-60 grayscale-30',
             )}
           />
         </Link>

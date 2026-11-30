@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
-/** items: [{ label, to? }] — the last item is the current page. */
+/** items: [{ label, to? }], the last item is the current page. */
 export function Breadcrumbs({ items, className }) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
