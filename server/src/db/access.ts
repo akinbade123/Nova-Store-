@@ -13,6 +13,10 @@ export type Access = {
   verifiedEmail?: string | null;
   /** SHA-256 of a guest order's access token. */
   orderTokenHash?: string | null;
+  /** The payment webhook, once the provider's signature is verified: only the order this payment is for. */
+  paymentReference?: string | null;
+  /** A scheduled job with its own narrow policies (drizzle/0006): 'expire_unpaid'. */
+  job?: 'expire_unpaid' | null;
 };
 
 /** The access a signed-in user has. */
@@ -26,7 +30,9 @@ export async function setAccess(tx: Db, access: Access) {
   await tx.execute(sql`
     SELECT set_config('app.user_id', ${access.userId ?? ''}, true),
            set_config('app.user_email', ${access.verifiedEmail ?? ''}, true),
-           set_config('app.order_token', ${access.orderTokenHash ?? ''}, true)
+           set_config('app.order_token', ${access.orderTokenHash ?? ''}, true),
+           set_config('app.payment_reference', ${access.paymentReference ?? ''}, true),
+           set_config('app.job', ${access.job ?? ''}, true)
   `);
 }
 

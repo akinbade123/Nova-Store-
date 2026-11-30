@@ -518,7 +518,11 @@ Returns **201**:
 
 ### `POST /payments/webhook/:provider`
 
-Called by the payment provider, not the frontend.
+Called by the payment provider, not the frontend. Everything after the signature check is built and
+tested: `handlePaymentEvent` in `server/src/modules/payments/process.ts`. The route only has to verify
+the signature, turn the provider's event into a `PaymentEvent`, and carry out any refund the outcome
+asks for (`result: 'refund'`). It must answer 200 for every outcome, including `duplicate`, so the
+provider stops retrying.
 
 - Verify the provider's signature.
 - Record each event ID once in `payment_events`, so a repeated delivery has no effect.
@@ -530,7 +534,7 @@ Called by the payment provider, not the frontend.
 
 ### Orders that are never paid
 
-- A scheduled job cancels orders still in `pending_payment` after 30 minutes.
+- A scheduled job cancels orders still in `pending_payment` after 30 minutes (`expireUnpaid`, run every 5 minutes by `server/src/index.ts`). It skips an order a webhook is paying at that moment. A payment that arrives after its order was cancelled is recorded (`paid_at`) and refunded, never kept.
 - Stock is reduced only when payment succeeds, so an abandoned checkout holds nothing.
 
 ### Admin

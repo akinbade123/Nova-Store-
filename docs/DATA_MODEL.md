@@ -279,11 +279,12 @@ Indexes: `(user_id, created_at desc)`, `(email)`, `(status, created_at)` (for th
 
 The allowed transitions:
 - `pending_payment` → `paid`, `payment_failed` or `cancelled`
+- `payment_failed` → `paid` (another attempt succeeded) or `cancelled`
 - `paid` → `shipped` or `cancelled`
 - `shipped` → `delivered`
 - `delivered` → `refunded`
 
-Anything else is rejected.
+Anything else is rejected. `NEXT` in `server/src/modules/orders/status.ts` holds these rules, and `moveOrder` makes each change as one conditional update, so two changes racing on the same order can't both apply.
 
 ### `order_items`
 | Column | Type | Notes |
