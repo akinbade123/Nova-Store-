@@ -6,6 +6,7 @@ import { createDb } from './db/client.ts';
 import { products } from './db/schema.ts';
 import { seed } from './db/seed.ts';
 import { purgeExpired } from './db/purge.ts';
+import { expireUnpaid } from './modules/payments/process.ts';
 import { loginCanBypassRestrictions } from './db/roles.ts';
 import { env } from './env.ts';
 import { createConsoleMailer, createProductionMailer } from './lib/email.ts';
@@ -78,6 +79,16 @@ await purge();
 const purgeTimer = setInterval(purge, 6 * 60 * 60 * 1000);
 purgeTimer.unref();
 
+// Cancel orders left unpaid for 30 minutes, every 5 minutes. Safe with several instances running:
+// each order is locked while it's cancelled, and instances skip orders another one has locked.
+const expire = () =>
+  expireUnpaid(database.db).then(
+    (cancelled) => cancelled > 0 && logger.info('Cancelled unpaid orders', { cancelled }),
+    (error) => logger.error('Cancelling unpaid orders failed', { error }),
+  );
+const expireTimer = setInterval(expire, 5 * 60 * 1000);
+expireTimer.unref();
+
 const server = serve({ fetch: app.fetch, port: env.port }, ({ port }) => {
   logger.info('NOVA API started', {
     url: `http://localhost:${port}/api`,
@@ -104,6 +115,7 @@ async function shutdown(signal: string) {
   shuttingDown = true;
   logger.info('Shutting down: readiness now answers 503', { signal, drainSeconds: env.shutdownDrainSeconds, timeoutSeconds: env.shutdownTimeoutSeconds });
   clearInterval(purgeTimer);
+  clearInterval(expireTimer);
   clearInterval(usageTimer);
   await sleep(env.shutdownDrainSeconds * 1000);
   const http = server as unknown as import('node:http').Server;

@@ -43,6 +43,13 @@
       "when": 1795796473707,
       "tag": "0005_row_level_security",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796045521803,
+      "tag": "0006_payment_processing_access",
+      "breakpoints": true
     }
   ]
 }
