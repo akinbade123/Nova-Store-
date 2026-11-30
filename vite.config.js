@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 
 export default defineConfig(({ command, mode }) => {
   // A production deploy on Vercel must either talk to the real API or say plainly that it's a demo.
@@ -26,8 +27,33 @@ export default defineConfig(({ command, mode }) => {
     }
   }
 
+  // Readable stack traces in Sentry without publishing the source: with SENTRY_AUTH_TOKEN set (Vercel,
+  // build only, secret), the build makes source maps that the bundle doesn't reference, uploads them
+  // to Sentry for this release, and deletes them before anything is deployed. Without it: no maps.
+  const release = process.env.VERCEL_GIT_COMMIT_SHA ?? 'local';
+  const uploadSourceMaps = command === 'build' && Boolean(process.env.SENTRY_AUTH_TOKEN);
+
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      uploadSourceMaps &&
+        sentryVitePlugin({
+          org: process.env.SENTRY_ORG,
+          project: process.env.SENTRY_PROJECT,
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+          release: { name: release },
+          sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+          telemetry: false,
+        }),
+    ],
+    build: { sourcemap: uploadSourceMaps ? 'hidden' : false },
+    // Error reports name the release (the commit) and where it runs, so a new error can be traced to
+    // the deploy that introduced it. Vercel provides both at build time.
+    define: {
+      'import.meta.env.VITE_RELEASE': JSON.stringify(release),
+      'import.meta.env.VITE_DEPLOY_ENV': JSON.stringify(process.env.VERCEL_ENV ?? 'local'),
+    },
     server: {
       // Development only: `/api` requests go to the API server (`npm run dev` in server/), so the
       // storefront and API share one origin, as they do in production. Only used when

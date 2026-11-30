@@ -3,8 +3,11 @@ import type { RateLimiter } from './rateLimit.ts';
 import type { UsageMeter } from './usage.ts';
 
 export type Email = { to: string; subject: string; text: string };
-/** `name` says which provider sends the mail; the health check reports it. */
-export type Mailer = { name: string; send(email: Email): Promise<void> };
+/**
+ * `name` says which provider sends the mail; the health check reports it. `check`, if the provider
+ * offers a cheap way to test the connection (an API key check), lets readiness confirm it's reachable.
+ */
+export type Mailer = { name: string; send(email: Email): Promise<void>; check?: () => Promise<void> };
 
 /**
  * Development mailer: prints each email to the console and keeps it in `outbox` (tests read it).
@@ -53,6 +56,7 @@ export function withSendingLimits(mailer: Mailer, limiter: RateLimiter, limits: 
   const uncapped = new Set(limits.uncapped.map((address) => address.toLowerCase()));
   return {
     name: mailer.name,
+    check: mailer.check,
     async send(email) {
       const to = email.to.toLowerCase();
       if (!uncapped.has(to)) {
@@ -92,7 +96,9 @@ export function sendInBackground(mailer: Mailer, email: Email) {
 /**
  * The mailer for production: a transactional email provider (Resend, Postmark, Amazon SES…).
  * Not connected yet. To connect one, return a Mailer whose `send` calls the provider's API with
- * `from: process.env.EMAIL_FROM` (an address on your own domain, set up with SPF and DKIM).
+ * `from: process.env.EMAIL_FROM` (an address on your own domain, set up with SPF and DKIM), and a
+ * `check` that calls something cheap that needs a valid key (most providers have an endpoint for the
+ * account or its domains), so /api/health/ready can confirm the provider is reachable.
  */
 export function createProductionMailer(): Mailer | null {
   return null;

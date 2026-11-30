@@ -128,7 +128,7 @@ It runs on any container host. [render.yaml](../render.yaml) sets it up on Rende
 
 **Several copies are safe.** Sessions, rate limits and email counters live in PostgreSQL, so any copy can serve any request: no sticky sessions or Redis. Each copy migrates as it starts, under a PostgreSQL advisory lock, so copies starting together don't collide (tested: three copies migrating a fresh database at once all start).
 
-**Serve it at `/api` on the shop's domain.** Add a rewrite to [vercel.json](../vercel.json), *before* the catch-all one, with your API's address:
+**Serve it at `/api` on the shop's domain.** Add a rewrite to [vercel.json](../vercel.json) with your API's address. (The storefront's catch-all rewrite already leaves `/api/` alone, which is why `/api/…` answers 404 until this is added.)
 
 ```json
 { "source": "/api/:path*", "destination": "https://<your-api-host>/api/:path*" }
@@ -161,6 +161,8 @@ One PostgreSQL is plenty at launch. Scale it in this order, and only when the nu
 Tested on PostgreSQL 17: with `DATABASE_READ_URL` set, catalogue requests used the `nova-api-read` connections, account requests the main ones, and a write through the read pool was refused.
 
 ## Logs, errors and health
+
+The alerts to build on these logs are in [docs/ALERTS.md](../docs/ALERTS.md).
 
 - **Logs** go through `src/lib/logger.ts`: one JSON line per event in production (for your log service), readable lines in development. `LOG_LEVEL` sets the minimum: `debug`, `info` (production default), `warn`, `error` or `silent`. Fields named like passwords, tokens or authorization headers are written as `[redacted]`, and query strings are never logged.
 - **Every request** gets an id (`X-Request-Id` header; a valid id from a proxy is kept) and one summary line: method, path, status, duration, user and error code. Requests over 1 second are logged as warnings.

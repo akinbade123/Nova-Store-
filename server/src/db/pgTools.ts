@@ -25,7 +25,9 @@ function forDocker(url: string) {
  */
 export function runPgDump(args: string[], { url, stdoutFile }: { url: string; stdoutFile: string }): Promise<void> {
   const tool = 'pg_dump';
-  const local = installed(tool);
+  // PG_TOOLS=docker uses the image even when pg_dump is installed: an installed one older than the
+  // server refuses to run (GitHub's runners ship an older client than PostgreSQL 17).
+  const local = process.env.PG_TOOLS !== 'docker' && installed(tool);
   if (!local && !hasDocker()) {
     throw new Error(`${tool} isn't installed and Docker isn't running. Install the PostgreSQL client tools, or start Docker.`);
   }
